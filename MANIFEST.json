@@ -1,0 +1,422 @@
+{
+  "schema": "factory-1",
+  "dataset": "fmcsa-new-carrier-crash-24m",
+  "version": "v-1d5ca74e6ee24ae3",
+  "artifact_version": "7aee73dce729e10995d789348bb124fe97dbf8a1d782f0142d4ae1b8125e5bb5",
+  "assets": {
+    "LICENSE-EVIDENCE.json": {
+      "sha256": "bc00635c9115c9cacf8dbc5fcdb7d113ea5e9f28aff49aaee2a4034c4d6107d1",
+      "bytes": 665,
+      "asset_name": "LICENSE-EVIDENCE.json"
+    },
+    "LICENSE.md": {
+      "sha256": "69cc6d6376e16d3b0164f36dd640126687c91f1e5b14953ae0ec5be231706a04",
+      "bytes": 1080,
+      "asset_name": "LICENSE.md"
+    },
+    "README.md": {
+      "sha256": "6de0834b874ce555dd6cc523810b15a11f03d035a9f5d0077ef2adc8b8756e11",
+      "bytes": 5198,
+      "asset_name": "README.md"
+    },
+    "SOURCES.json": {
+      "sha256": "c8cf21b46b5998f7afd5bb74dfe193c3923146288a1277a58f4f158f51734916",
+      "bytes": 25677,
+      "asset_name": "SOURCES.json"
+    },
+    "evaluation.json": {
+      "sha256": "0bcc87d876efb479f5d8850e7b0f71430a5c9b90bdba1b043f39c039cac9175e",
+      "bytes": 1413,
+      "asset_name": "evaluation.json"
+    },
+    "extract/meta.json": {
+      "sha256": "709139ecb8be396368b0e9f44ee70b01e4ab6e33bd2bd45f6a742a723190fdd1",
+      "bytes": 1501,
+      "asset_name": "extract__meta.json"
+    },
+    "extract/private/holdout.csv": {
+      "sha256": "0b0cc0c608e1471c7ff4203f3d224548c578b630de4beec547f5b7320775f3c6",
+      "bytes": 1967299,
+      "asset_name": "extract__private__holdout.csv"
+    },
+    "extract/public/eval.csv": {
+      "sha256": "cb9d7c7eb2ce588c7e4a71decd5db32190b825fb2883aaad9c9c87accdb1c7e8",
+      "bytes": 2119603,
+      "asset_name": "extract__public__eval.csv"
+    },
+    "extract/public/train.csv": {
+      "sha256": "c30fe905b5ab6e4df72eccbc5490b2ae72a35cf5e73f41b31b335cac7e766ed7",
+      "bytes": 3967115,
+      "asset_name": "extract__public__train.csv"
+    },
+    "extract/quality.json": {
+      "sha256": "28510fca36aaab5bb8806df5c5bdffe953d43f35f9c1f58bd89d1d893e4b4cde",
+      "bytes": 22642,
+      "asset_name": "extract__quality.json"
+    },
+    "get_dataset.py": {
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48",
+      "bytes": 3680,
+      "asset_name": "get_dataset.py"
+    },
+    "qualification.json": {
+      "sha256": "cefcb63510a77400ec7e7627b58bc4b34c9acfb99fa7df40d97254f041d07257",
+      "bytes": 17478,
+      "asset_name": "qualification.json"
+    },
+    "reproduction/LICENSE-CC0-1.0.txt": {
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048,
+      "asset_name": "reproduction__LICENSE-CC0-1.0.txt"
+    },
+    "reproduction/LICENSE-MIT.txt": {
+      "sha256": "56b932ff064e5da113ae10175c8546325f64f26e1ece71683ffcbf8b2304fe1c",
+      "bytes": 1124,
+      "asset_name": "reproduction__LICENSE-MIT.txt"
+    },
+    "reproduction/artifact_scrub.py": {
+      "sha256": "8c663253e691a7b8751f9c853b40a3752a833360caafb1ea8e8f534e64af4b68",
+      "bytes": 11369,
+      "asset_name": "reproduction__artifact_scrub.py"
+    },
+    "reproduction/build.py": {
+      "sha256": "43e0f7ca7e00affa91a3ead06f8a6ec87493d229daefab367c37992c4fffa909",
+      "bytes": 31647,
+      "asset_name": "reproduction__build.py"
+    },
+    "reproduction/construction.json": {
+      "sha256": "57c168115b2974fff9895fe6da826585801b77ee89a7e3e2cb4b8ed472957b89",
+      "bytes": 27732,
+      "asset_name": "reproduction__construction.json"
+    },
+    "reproduction/dataset_package.py": {
+      "sha256": "c2364defe58dcc99322be59a1bb04894ce00e823ce37afeb37bc31012f744327",
+      "bytes": 7927,
+      "asset_name": "reproduction__dataset_package.py"
+    },
+    "reproduction/dataset_run.py": {
+      "sha256": "8085fae14d6e93b852e692e18c1ef72113a3601f48f78901b6d1ae6db278de57",
+      "bytes": 12381,
+      "asset_name": "reproduction__dataset_run.py"
+    },
+    "reproduction/get_dataset.py": {
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48",
+      "bytes": 3680,
+      "asset_name": "reproduction__get_dataset.py"
+    },
+    "reproduction/leakage_battery.py": {
+      "sha256": "adbf7ee0aca0012b78cc1f1e4aeb968a23717cae30f66a02e080215e75f830e3",
+      "bytes": 17379,
+      "asset_name": "reproduction__leakage_battery.py"
+    },
+    "reproduction/provenance.json": {
+      "sha256": "01c9162b6b79586b64c15d6385b33f92573c53544348e4c367184effdb0fffb0",
+      "bytes": 573,
+      "asset_name": "reproduction__provenance.json"
+    },
+    "reproduction/qualify_dataset.py": {
+      "sha256": "bff6d43d0904182e2612c32bab702e41addbf389904a236c209e78be39e37a6b",
+      "bytes": 66067,
+      "asset_name": "reproduction__qualify_dataset.py"
+    },
+    "reproduction/recovery_recipes.py": {
+      "sha256": "f64c542fcda232169c95ace17421b45275194b934938c0ea4c9b68e6f844ad0e",
+      "bytes": 17609,
+      "asset_name": "reproduction__recovery_recipes.py"
+    },
+    "reproduction/requirements.txt": {
+      "sha256": "5c72f3268174d20364624f76680e189c408a05dba2e7b8cfe12d077b3865e7f0",
+      "bytes": 160,
+      "asset_name": "reproduction__requirements.txt"
+    },
+    "reproduction/source.json": {
+      "sha256": "a78924f88929a9bbfd578d474d23a544a41b53f7df5e5f6456073aef80223b7f",
+      "bytes": 22504,
+      "asset_name": "reproduction__source.json"
+    },
+    "reproduction/source_io.py": {
+      "sha256": "0c60eed4968cd342148efbaac7e4fa98f00708d8e6c14c0929928687b9af1ea3",
+      "bytes": 5607,
+      "asset_name": "reproduction__source_io.py"
+    },
+    "reproduction/train.py": {
+      "sha256": "a3c6bcf13735bc85c52129ded68f839090dffdc266ebc3810dc61b2e6ea5e7e8",
+      "bytes": 2500,
+      "asset_name": "reproduction__train.py"
+    },
+    "reproduction/validate.py": {
+      "sha256": "b597e7f84fed614e64b4a86fbecbd6ec0145916a24d0d221a796586976418e7b",
+      "bytes": 1277,
+      "asset_name": "reproduction__validate.py"
+    },
+    "reproduction/validate.sh": {
+      "sha256": "3f06ca48f11c2e05d331b4d8394284925de660c1d4b086d2f8243959e83b7e6d",
+      "bytes": 482,
+      "asset_name": "reproduction__validate.sh"
+    },
+    "source-checks.json": {
+      "sha256": "7979325352e6ff0857d397411a5cdcb1916f17144fe387fd653452798266ff2f",
+      "bytes": 16077,
+      "asset_name": "source-checks.json"
+    },
+    "source-snapshot.tar.gz": {
+      "sha256": "0418ba151bf9ae58e0ad1b98b31d8637d9c3eb3d7de9ce928b7d7e9a7d0c64c2",
+      "bytes": 17065882,
+      "asset_name": "source-snapshot.tar.gz"
+    },
+    "verify_dataset.py": {
+      "sha256": "f4a4bb7f565cdbd075c520621f881876b491eaed91a5e6e70afb31e4753f9834",
+      "bytes": 1276,
+      "asset_name": "verify_dataset.py"
+    }
+  },
+  "source": {
+    "attribution": "No attribution legally required for the U.S. Government work; courtesy credit: Federal Motor Carrier Safety Administration, U.S. Department of Transportation",
+    "citation": "",
+    "documentation_url": "https://data.transportation.gov/Trucking-and-Motorcoaches/Company-Census-File/az4n-8mr2/about_data",
+    "license": "U.S. Government work \u2014 public domain in the United States under 17 U.S.C. \u00a7 105; upstream data.gov designation: unknown-license (no publisher licence grant)",
+    "publisher": "Federal Motor Carrier Safety Administration (FMCSA), U.S. Department of Transportation",
+    "redistribution": true,
+    "terms_excerpt": "Copyright protection under this title is not available for any work of the United States Government",
+    "terms_url": "https://uscode.house.gov/us/usc/t17/s105/",
+    "urls": [
+      "https://data.transportation.gov/api/v3/views/az4n-8mr2/export.csv?accessType=DOWNLOAD",
+      "https://data.transportation.gov/api/v3/views/aayw-vxb3/export.csv?accessType=DOWNLOAD"
+    ]
+  },
+  "task": {
+    "decision_user": "A freight broker, shipper, insurer, or FMCSA new-entrant safety manager deciding whether to onboard or prioritize a newly added carrier.",
+    "features": [
+      {
+        "availability": "Self-reported on the MCS-150 whose date equals ADD_DATE; shipped as published text with blanks preserved. Registration-time immutability is assumed from the current snapshot, not verified.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Entity operation code reported on the initial MCS-150 (interstate, intrastate hazmat, or intrastate non-hazmat), shipped as the published letter code.",
+        "name": "carrier_operation"
+      },
+      {
+        "availability": "Self-reported on the MCS-150 whose date equals ADD_DATE; the population requires the carrier letter so no shipped value is blank.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Entity operation letters; C marks a carrier and multiple letters indicate mixed operations such as carrier plus broker.",
+        "name": "carship"
+      },
+      {
+        "availability": "Self-reported count on the MCS-150 whose date equals ADD_DATE; blanks are preserved as missing rather than zero and the population requires at least one unit.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Count of power units reported on the initial MCS-150.",
+        "name": "power_units"
+      },
+      {
+        "availability": "Self-reported count on the MCS-150 whose date equals ADD_DATE; blanks preserved as missing.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Count of trucks reported on the initial MCS-150.",
+        "name": "truck_units"
+      },
+      {
+        "availability": "Self-reported count on the MCS-150 whose date equals ADD_DATE; blanks preserved as missing.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Count of buses reported on the initial MCS-150.",
+        "name": "bus_units"
+      },
+      {
+        "availability": "Self-reported count on the MCS-150 whose date equals ADD_DATE; blanks preserved as missing.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Count of interstate plus intrastate drivers reported on the initial MCS-150.",
+        "name": "total_drivers"
+      },
+      {
+        "availability": "Self-reported count on the MCS-150 whose date equals ADD_DATE; blanks preserved as missing.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Count of drivers holding a commercial driver licence as reported on the initial MCS-150.",
+        "name": "total_cdl"
+      },
+      {
+        "availability": "Self-reported Y or N flag on the MCS-150 whose date equals ADD_DATE; blanks preserved as published.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Hazardous materials indicator (Y or N) reported on the initial MCS-150.",
+        "name": "hm_ind"
+      },
+      {
+        "availability": "Self-reported principal place of business state on the MCS-150 whose date equals ADD_DATE; blanks and territory codes kept as published.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Two-letter principal place of business state reported on the initial MCS-150.",
+        "name": "phy_state"
+      },
+      {
+        "availability": "Self-reported cargo flag on the MCS-150 whose date equals ADD_DATE; blanks preserved as published.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Flag marking general-freight cargo on the initial MCS-150.",
+        "name": "crgo_genfreight"
+      },
+      {
+        "availability": "Self-reported cargo flag on the MCS-150 whose date equals ADD_DATE; blanks preserved as published.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Flag marking passenger cargo on the initial MCS-150.",
+        "name": "crgo_passengers"
+      },
+      {
+        "availability": "Self-reported annual mileage on the MCS-150 whose date equals ADD_DATE; often blank and never replaced by zero.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Annual mileage reported on the initial MCS-150.",
+        "name": "mcs150_mileage"
+      },
+      {
+        "availability": "Deterministic calendar month of the shipped ADD_DATE; available at the decision instant by construction.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Calendar month of ADD_DATE written as YYYY-MM.",
+        "name": "add_month"
+      },
+      {
+        "availability": "Deterministic weekday index of the shipped ADD_DATE; available at the decision instant by construction.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Day of week of ADD_DATE written as an integer with 0 for Monday through 6 for Sunday.",
+        "name": "add_dow"
+      }
+    ],
+    "outcome_horizon": "24 months (730 days) from ADD_DATE.",
+    "population": "One row per USDOT number in the FMCSA Company Census File whose ADD_DATE falls between 2020-01-01 and 2023-12-31 inclusive, whose MCS150_DATE first eight characters equal ADD_DATE, whose CARSHIP value contains the carrier letter C, whose reported POWER_UNITS are at least one, whose PHY_COUNTRY is US, whose PRIOR_REVOKE_FLAG is not Y, and which has no Crash File row with REPORT_DATE between ADD_DATE minus 730 days and ADD_DATE inclusive. The prior-crash rule reads crash history dated at or before the registration date only and never reads the scored 24-month window. Carriers whose ADD_DATE falls inside the 30-day embargo windows 2022-01-01 through 2022-01-30 and 2023-01-01 through 2023-01-30 remain part of the population definition but are not written to any split file. Duplicate DOT records are collapsed keeping the earliest ADD_DATE.",
+    "prediction_time": "The end of the census ADD_DATE (23:59 UTC), using the initial MCS-150 snapshot, that is the record whose MCS150_DATE equals ADD_DATE. The census file is a current-vintage single record per carrier updated daily, so MCS150_DATE equalling ADD_DATE is a proxy for registration-time values and does not prove that no later silent edit occurred.",
+    "question": "At the date a new USDOT census record is added, will that carrier have a federally recordable crash reported within the next 24 months?",
+    "simple_references": "Always-negative majority base rate; state by operation by fleet-size base rates fitted on training rows only; calendar-month and identity controls; nearest-neighbour on registration attributes. No persistence or rolling-history reference applies because each carrier appears exactly once in the current census snapshot.",
+    "split_policy": "Train 2020-01-01 to 2021-12-31; 30-day embargo 2022-01-01 to 2022-01-30; eval 2022-01-31 to 2022-12-31; 30-day embargo 2023-01-01 to 2023-01-30; holdout 2023-01-31 to 2023-12-31. Splits are by registration cohort; no DOT_NUMBER appears in more than one split. All 24-month outcome windows close by 2025-12-31, before the 2026-11-29 extract.",
+    "target": "1 if DOT_NUMBER appears in the Crash File with REPORT_DATE strictly after ADD_DATE and on or before ADD_DATE + 730 days and FEDERAL_RECORDABLE = 'Y'; otherwise 0.",
+    "usefulness": "The label is a future, independently reported police crash record rather than a census field. Features are registration-time fleet size, driver counts, cargo flags, operation type, principal state and calendar timing, so a broker, shipper, insurer or new-entrant safety programme can triage a carrier from information present when the USDOT number is added. One row per carrier avoids panel leakage and repeated-measure dependence."
+  },
+  "rows": {
+    "train": 72017,
+    "eval": 38455,
+    "holdout": 35730
+  },
+  "evaluation_contract": {
+    "access": "isolated_rows",
+    "cross_row_audit": {
+      "auxiliary_files_review": "Only public/train.csv, public/eval.csv and private/holdout.csv are written under output; no fixture labels, answer scaffolds or per-row helper files are produced.",
+      "probes": [],
+      "rationale": "One row per USDOT number and splits built from disjoint registration cohorts with 30-day embargo gaps, so no carrier and no outcome window crosses a split boundary."
+    },
+    "feature_evidence": {
+      "add_date": {
+        "availability": "Present on every census record; shipped as the ISO calendar day and used as the time column and cohort key, known at the decision instant.",
+        "source": "FMCSA Company Census Data Dictionary Rev08 (view az4n-8mr2) field ADD_DATE",
+        "status": "verified"
+      },
+      "add_dow": {
+        "availability": "Deterministic weekday index of the shipped ADD_DATE; available at the decision instant by construction.",
+        "source": "Derived from the Company Census File ADD_DATE field during construction",
+        "status": "verified"
+      },
+      "add_month": {
+        "availability": "Deterministic calendar month of the shipped ADD_DATE; available at the decision instant by construction.",
+        "source": "Derived from the Company Census File ADD_DATE field during construction",
+        "status": "verified"
+      },
+      "bus_units": {
+        "availability": "Self-reported count on the MCS-150 whose date equals ADD_DATE; blanks preserved as missing.",
+        "source": "FMCSA Company Census Data Dictionary Rev08 (view az4n-8mr2)",
+        "status": "assumed"
+      },
+      "carrier_operation": {
+        "availability": "Self-reported on the MCS-150 whose date equals ADD_DATE; shipped as published text with blanks preserved. Registration-time immutability is assumed from the current snapshot, not verified.",
+        "source": "FMCSA Company Census Data Dictionary Rev08 (view az4n-8mr2)",
+        "status": "assumed"
+      },
+      "carship": {
+        "availability": "Self-reported on the MCS-150 whose date equals ADD_DATE; the population requires the carrier letter so no shipped value is blank.",
+        "source": "FMCSA Company Census Data Dictionary Rev08 (view az4n-8mr2)",
+        "status": "assumed"
+      },
+      "crgo_genfreight": {
+        "availability": "Self-reported cargo flag on the MCS-150 whose date equals ADD_DATE; blanks preserved as published.",
+        "source": "FMCSA Company Census Data Dictionary Rev08 (view az4n-8mr2)",
+        "status": "assumed"
+      },
+      "crgo_passengers": {
+        "availability": "Self-reported cargo flag on the MCS-150 whose date equals ADD_DATE; blanks preserved as published.",
+        "source": "FMCSA Company Census Data Dictionary Rev08 (view az4n-8mr2)",
+        "status": "assumed"
+      },
+      "dot_number": {
+        "availability": "Present on every census and crash record; used as the stable row identifier and join key, shipped as a canonical digit string.",
+        "source": "FMCSA Company Census Data Dictionary Rev08 (data.transportation.gov view az4n-8mr2) and Crash File Data Dictionary Rev05 (view aayw-vxb3)",
+        "status": "verified"
+      },
+      "hm_ind": {
+        "availability": "Self-reported Y or N flag on the MCS-150 whose date equals ADD_DATE; blanks preserved as published.",
+        "source": "FMCSA Company Census Data Dictionary Rev08 (view az4n-8mr2)",
+        "status": "assumed"
+      },
+      "mcs150_mileage": {
+        "availability": "Self-reported annual mileage on the MCS-150 whose date equals ADD_DATE; often blank and never replaced by zero.",
+        "source": "FMCSA Company Census Data Dictionary Rev08 (view az4n-8mr2)",
+        "status": "assumed"
+      },
+      "phy_state": {
+        "availability": "Self-reported principal place of business state on the MCS-150 whose date equals ADD_DATE; blanks and territory codes kept as published.",
+        "source": "FMCSA Company Census Data Dictionary Rev08 (view az4n-8mr2)",
+        "status": "assumed"
+      },
+      "power_units": {
+        "availability": "Self-reported count on the MCS-150 whose date equals ADD_DATE; blanks are preserved as missing rather than zero and the population requires at least one unit.",
+        "source": "FMCSA Company Census Data Dictionary Rev08 (view az4n-8mr2)",
+        "status": "assumed"
+      },
+      "total_cdl": {
+        "availability": "Self-reported count on the MCS-150 whose date equals ADD_DATE; blanks preserved as missing.",
+        "source": "FMCSA Company Census Data Dictionary Rev08 (view az4n-8mr2)",
+        "status": "assumed"
+      },
+      "total_drivers": {
+        "availability": "Self-reported count on the MCS-150 whose date equals ADD_DATE; blanks preserved as missing.",
+        "source": "FMCSA Company Census Data Dictionary Rev08 (view az4n-8mr2)",
+        "status": "assumed"
+      },
+      "truck_units": {
+        "availability": "Self-reported count on the MCS-150 whose date equals ADD_DATE; blanks preserved as missing.",
+        "source": "FMCSA Company Census Data Dictionary Rev08 (view az4n-8mr2)",
+        "status": "assumed"
+      }
+    },
+    "limitations": [
+      "Current-vintage snapshot: the Company Census File holds one latest record per USDOT number, so requiring MCS150_DATE to equal ADD_DATE is a proxy for registration-time values and cannot prove that no later silent edit occurred.",
+      "ADD_DATE records creation, reactivation or systematic update, so a share of rows are re-registrations rather than first-ever USDOT issuance; the prior-crash and prior-revocation filters reduce but do not remove this.",
+      "Crash reporting is state-dependent and can be missing, late or revised; a 0 label means no federally recordable crash was reported in the window, not that no crash occurred.",
+      "The Crash File can hold several rows for one crash; labels are collapsed to one value per USDOT number.",
+      "FEDERAL_RECORDABLE values other than Y score 0 because the frozen target rule says otherwise; blank flag counts inside scored windows are reported in the returned checks rather than silently treated as evidence.",
+      "No publisher reporting period or release lag exists for either dataset, so timing observations are empty and label availability before each scored row is unverified.",
+      "Carrier attributes are self-reported on the MCS-150 and may be stale or inaccurate; no causal interpretation is supported.",
+      "No label-derived rate or history feature is shipped, so no training, matured holdout or scored eval label enters any feature column."
+    ],
+    "selection": {
+      "evidence": "Row eligibility uses ADD_DATE, MCS150_DATE, operation code, power units, physical country and the prior-revocation flag, plus crash history dated at or before ADD_DATE; the scored 24-month window opens strictly after ADD_DATE, so selection never conditions on the outcome.",
+      "kind": "prediction_time"
+    },
+    "training_label_timing": "unverified",
+    "use": "retrospective_research",
+    "vintage": {
+      "evidence": "Company Census File is a single latest record per USDOT number with daily updates; the Crash File extract is pulled for report dates 2018-01-01 through 2025-12-31. Both are fetched through Socrata SODA CSV endpoints and pinned by SHA-256 by source_io.",
+      "kind": "current_snapshot"
+    }
+  },
+  "limitations": [
+    "Current-vintage retrospective snapshot: the census is a single latest record; requiring MCS150_DATE = ADD_DATE is a proxy for registration-time values, not proof that no later silent edit occurred.",
+    "ADD_DATE includes reactivation and systematic update, not only first-ever USDOT issuance; prior-crash and prior-revocation filters reduce but do not eliminate re-registrations.",
+    "Crash reporting is state-dependent and can be missing, late, or revised; a 0 means no reported federally recordable crash, not no crash.",
+    "The Crash File can contain multiple rows per crash; label construction must collapse to DOT_NUMBER x window.",
+    "The Census File contains business contact PII such as phone, email, officer names, and street address; only the listed non-PII columns may be ingested or redistributed.",
+    "Data.gov's license field is unknown-license; reliance is on 17 U.S.C. \u00a7105 and DOT Order 1351.34, not a publisher licence grant. This is a U.S. public-domain basis, not a worldwide dedication.",
+    "The Crash File is compiled from state and local police reports; structured factual fields are used, but any state narrative content or third-party marks remain outside this release.",
+    "Daily updates mean the extract is not reproducible unless the download date and SHA-256 are pinned.",
+    "Carrier attributes are self-reported on the MCS-150 and may be stale or inaccurate; no causal interpretation is supported.",
+    "Current-vintage snapshot: the Company Census File holds one latest record per USDOT number, so requiring MCS150_DATE to equal ADD_DATE is a proxy for registration-time values and cannot prove that no later silent edit occurred.",
+    "ADD_DATE records creation, reactivation or systematic update, so a share of rows are re-registrations rather than first-ever USDOT issuance; the prior-crash and prior-revocation filters reduce but do not remove this.",
+    "Crash reporting is state-dependent and can be missing, late or revised; a 0 label means no federally recordable crash was reported in the window, not that no crash occurred.",
+    "The Crash File can hold several rows for one crash; labels are collapsed to one value per USDOT number.",
+    "FEDERAL_RECORDABLE values other than Y score 0 because the frozen target rule says otherwise; blank flag counts inside scored windows are reported in the returned checks rather than silently treated as evidence.",
+    "No publisher reporting period or release lag exists for either dataset, so timing observations are empty and label availability before each scored row is unverified.",
+    "No label-derived rate or history feature is shipped, so no training, matured holdout or scored eval label enters any feature column.",
+    "No uncertainty interval; observed differences do not establish universal headroom"
+  ],
+  "qualification": {
+    "gate_version": "1.6.1",
+    "ok": true
+  }
+}

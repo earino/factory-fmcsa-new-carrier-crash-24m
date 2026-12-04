@@ -1,0 +1,211 @@
+{
+  "construction": {
+    "access_recipe": "Download with the Socrata SODA CSV endpoints and explicit column lists; never the multi-GB full exports. First probe each endpoint with a two row request (limit 2, no select, no where) to learn the actual published column names and the exact serialisation of the date fields; build the select list from the columns that the probe actually shows, and assert that every column the frozen population and declared features need is present, reporting the observed headers and missing names when it is not. Census: GET https://data.transportation.gov/resource/az4n-8mr2.csv with the select list dot_number,add_date,mcs150_date,status_code,carrier_operation,carship,power_units,truck_units,bus_units,total_drivers,total_cdl,hm_ind,phy_country,phy_state,crgo_genfreight,crgo_passengers,mcs150_mileage,prior_revoke_flag (dropping any name the probe does not show, and failing when a required name is absent); restrict add_date only, using the literal style the probe shows for that column (compact 20200101 style when the column renders as eight digits, ISO 2020-01-01T00:00:00 style when it renders as a timestamp), with a fallback to the other literal style and then to an unfiltered pull; the MCS150_DATE equality is applied in pandas rather than in the query so a column type mismatch cannot silently drop rows; order by the row identifier with a dot_number fallback; page with a 50000 row limit and an offset incremented by 50000 per page, and fail when the page cap is reached before a short page proves the extract complete. Crash: GET https://data.transportation.gov/resource/aayw-vxb3.csv with the select list dot_number,report_date,federal_recordable; restrict report_date to the span that the constructed cohort actually needs, that is the earliest census ADD_DATE minus 730 days through the latest census ADD_DATE plus 730 days, which begins in early 2018 for the frozen 2020 cohorts and is required so the prior-crash exclusion is complete; use the probe's literal style, retry with the other style, then fall back to an unfiltered pull; same ordering and pagination. Parse with pandas dtype=str and no NA filtering, strip whitespace, normalise dates from their first four digit year, two digit month and two digit day groups, and normalise DOT numbers to canonical digit strings on both sides before joining. Never ingest census PII columns (phone, email, officer names, street address). Label 1 when a crash row for the same DOT has REPORT_DATE strictly after ADD_DATE and on or before ADD_DATE plus 730 days with FEDERAL_RECORDABLE holding the value Y; exclude carriers with any crash row dated within the 730 days at or before ADD_DATE. Record the download date and SHA-256 of every fetched member; daily updates mean the extract is only reproducible when those hashes are pinned.",
+    "expected_size": "Official counts observed 2026-11-29: census 4,542,563 rows x 147 columns; crash 5,035,548 rows x 59 columns. Full CSV exports are multi-GB. The 2020-2023 exact-MCS150 cohort is 193,972 rows before eligibility filters; the 2020-2025 crash slice is about 1.2M rows. Column-pruned extracts should be low hundreds of MB.",
+    "format": "CSV (UTF-8, comma-delimited); two source tables joined on DOT_NUMBER.",
+    "source_examples": "Census API row: DOT_NUMBER 3790408, ADD_DATE 20220101, MCS150_DATE 20220101, CARRIER_OPERATION A, CARSHIP C, POWER_UNITS 1, TOTAL_DRIVERS 2, HM_IND N, PHY_STATE GA. Crash API row: CRASH_ID 4279002, REPORT_DATE 20220101, DOT_NUMBER 74432, FEDERAL_RECORDABLE Y, TOW_AWAY Y. Query counts: 4,429,563 census rows; 5,035,548 crash rows; 159,762 census records in 2021-2023 with MCS150_DATE=ADD_DATE. A DOT-number block 3,790,000-3,850,000 contained 13,683 exact-MCS150 records and 2,708 distinct DOTs with a crash record in 2022-2024, indicating usable event volume."
+  },
+  "dataset_id": "fmcsa-new-carrier-crash-24m",
+  "evidence": [
+    {
+      "claim": "The Company Census File covers active, inactive, and pending entities registered with FMCSA.",
+      "quote": "The Company Census File contains records for active, inactive, and pending entities registered with FMCSA.",
+      "url": "https://data.transportation.gov/Trucking-and-Motorcoaches/Company-Census-File/az4n-8mr2/about_data"
+    },
+    {
+      "claim": "The Crash File has 59 data elements drawn from state police crash reports.",
+      "quote": "The FMCSA Crash File contains 59 data elements comprised of data received from state police crash reports involving drivers and vehicles of motor carriers operating in the U.S.",
+      "url": "https://data.transportation.gov/Trucking-and-Motorcoaches/Crash-File/aayw-vxb3/about_data"
+    },
+    {
+      "claim": "Driver data are excluded from public crash files for privacy.",
+      "quote": "Due to sensitive and/or privacy restrictions, driver data are not included in any crash files released to the public.",
+      "url": "https://data.transportation.gov/Trucking-and-Motorcoaches/Crash-File/aayw-vxb3/about_data"
+    },
+    {
+      "claim": "ADD_DATE is creation, reactivation, or systematic update, not proof of first-ever registration.",
+      "quote": "Date record was created, reactivated, or systematically updated in the registration system.",
+      "url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf"
+    },
+    {
+      "claim": "MCS150_DATE is the date on the MCS-150 form used to update the record.",
+      "quote": "Date recorded in the registration system that was typed or written on the MCS-150 form used to update the record.",
+      "url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf"
+    },
+    {
+      "claim": "REPORT_DATE is the crash date.",
+      "quote": "The date on which the crash occurred.",
+      "url": "https://data.transportation.gov/api/views/aayw-vxb3/files/9855bbf8-aef9-4fd8-80e5-137cf21db446?download=true&filename=MCMIS%20Crash%20File%20Data%20Dictionary(Rev05)2025-11-04.pdf"
+    },
+    {
+      "claim": "FEDERAL_RECORDABLE indicates whether the crash was federally recordable.",
+      "quote": "Indication of whether the crash was Federally Recordable.",
+      "url": "https://data.transportation.gov/api/views/aayw-vxb3/files/9855bbf8-aef9-4fd8-80e5-137cf21db446?download=true&filename=MCMIS%20Crash%20File%20Data%20Dictionary(Rev05)2025-11-04.pdf"
+    },
+    {
+      "claim": "FMCSA is a separate administration within the U.S. Department of Transportation.",
+      "quote": "The FMCSA was established as a separate administration within the U.S. Department of Transportation (DOT) on January 1, 2000, pursuant to the Motor Carrier Safety Improvement Act of 1999.",
+      "url": "https://www.fmcsa.dot.gov/mission"
+    },
+    {
+      "claim": "17 U.S.C. \u00a7 105(a) denies U.S. copyright protection to works of the U.S. Government.",
+      "quote": "Copyright protection under this title is not available for any work of the United States Government",
+      "url": "https://uscode.house.gov/us/usc/t17/s105/"
+    },
+    {
+      "claim": "Section 101 defines a work of the United States Government as one prepared by a federal officer or employee in the course of official duties.",
+      "quote": "A \u201cwork of the United States Government\u201d is a work prepared by an officer or employee of the United States Government as part of that person\u2019s official duties.",
+      "url": "https://uscode.house.gov/us/usc/t17/s101/"
+    },
+    {
+      "claim": "The \u00a7105 public-domain effect does not extend abroad, per the House Report.",
+      "quote": "The prohibition on copyright protection for United States Government works is not intended to have any effect on protection of these works abroad.",
+      "url": "https://uscode.house.gov/us/usc/t17/s105/"
+    },
+    {
+      "claim": "DOT's current data management policy (1351.34A) supersedes the 2017 CIOP 1351.34 document that returned HTTP 403.",
+      "quote": "This order supersedes CIO IT Policy (CIOP) Chapter 1351.34, Data Management Policy, dated July 13, 2017.",
+      "url": "https://www.transportation.gov/media/5456"
+    },
+    {
+      "claim": "DOT's current policy cites 17 U.S.C. \u00a7 105 as a governing legal reference.",
+      "quote": "17 U.S.C. \u00a7 105, Subject matter of copyright: United States Government works. December 23, 2024.",
+      "url": "https://www.transportation.gov/media/5456"
+    },
+    {
+      "claim": "Data.gov records the license as unknown-license, so there is no publisher licence grant.",
+      "quote": "\"license\": \"https://project-open-data.cio.gov/unknown-license/\"",
+      "url": "https://catalog.data.gov/harvest_record/3f0ca8fd-f394-4bfa-90b8-a5e04b27a900/raw"
+    },
+    {
+      "claim": "FMCSA's notice identifies CVSA inspection terminology as third-party intellectual property licensed to FMCSA, outside the \u00a7105 basis and outside this dataset's fields.",
+      "quote": "Such terminology is CVSA intellectual property licensed to FMCSA.",
+      "url": "https://www.fmcsa.dot.gov/mission/copyrightattribution-notice"
+    }
+  ],
+  "limitations": [
+    "Current-vintage retrospective snapshot: the census is a single latest record; requiring MCS150_DATE = ADD_DATE is a proxy for registration-time values, not proof that no later silent edit occurred.",
+    "ADD_DATE includes reactivation and systematic update, not only first-ever USDOT issuance; prior-crash and prior-revocation filters reduce but do not eliminate re-registrations.",
+    "Crash reporting is state-dependent and can be missing, late, or revised; a 0 means no reported federally recordable crash, not no crash.",
+    "The Crash File can contain multiple rows per crash; label construction must collapse to DOT_NUMBER x window.",
+    "The Census File contains business contact PII such as phone, email, officer names, and street address; only the listed non-PII columns may be ingested or redistributed.",
+    "Data.gov's license field is unknown-license; reliance is on 17 U.S.C. \u00a7105 and DOT Order 1351.34, not a publisher licence grant. This is a U.S. public-domain basis, not a worldwide dedication.",
+    "The Crash File is compiled from state and local police reports; structured factual fields are used, but any state narrative content or third-party marks remain outside this release.",
+    "Daily updates mean the extract is not reproducible unless the download date and SHA-256 are pinned.",
+    "Carrier attributes are self-reported on the MCS-150 and may be stale or inaccurate; no causal interpretation is supported."
+  ],
+  "reason": "FMCSA's Company Census and Crash files are directly downloadable without an account, have published field dictionaries, and support a one-row-per-carrier 24-month forward label by DOT_NUMBER. The 2020-2023 exact-MCS150 cohort is 193,972 records, so events are not scarce. The Census File is a U.S. Government work; 17 U.S.C. \u00a7105 and DOT Order 1351.34 supply the U.S. public-domain basis. Residual legal risk is explicit: data.gov records the license field as unknown-license, and the Crash File includes state-origin reports, so do not treat this as a worldwide licence or relicense state narrative content.",
+  "source": {
+    "attribution": "No attribution legally required for the U.S. Government work; courtesy credit: Federal Motor Carrier Safety Administration, U.S. Department of Transportation",
+    "citation": "",
+    "documentation_url": "https://data.transportation.gov/Trucking-and-Motorcoaches/Company-Census-File/az4n-8mr2/about_data",
+    "license": "U.S. Government work \u2014 public domain in the United States under 17 U.S.C. \u00a7 105; upstream data.gov designation: unknown-license (no publisher licence grant)",
+    "publisher": "Federal Motor Carrier Safety Administration (FMCSA), U.S. Department of Transportation",
+    "redistribution": true,
+    "terms_excerpt": "Copyright protection under this title is not available for any work of the United States Government",
+    "terms_url": "https://uscode.house.gov/us/usc/t17/s105/",
+    "urls": [
+      "https://data.transportation.gov/api/v3/views/az4n-8mr2/export.csv?accessType=DOWNLOAD",
+      "https://data.transportation.gov/api/v3/views/aayw-vxb3/export.csv?accessType=DOWNLOAD"
+    ]
+  },
+  "task": {
+    "decision_user": "A freight broker, shipper, insurer, or FMCSA new-entrant safety manager deciding whether to onboard or prioritize a newly added carrier.",
+    "features": [
+      {
+        "availability": "Self-reported on the MCS-150 whose date equals ADD_DATE; shipped as published text with blanks preserved. Registration-time immutability is assumed from the current snapshot, not verified.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Entity operation code reported on the initial MCS-150 (interstate, intrastate hazmat, or intrastate non-hazmat), shipped as the published letter code.",
+        "name": "carrier_operation"
+      },
+      {
+        "availability": "Self-reported on the MCS-150 whose date equals ADD_DATE; the population requires the carrier letter so no shipped value is blank.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Entity operation letters; C marks a carrier and multiple letters indicate mixed operations such as carrier plus broker.",
+        "name": "carship"
+      },
+      {
+        "availability": "Self-reported count on the MCS-150 whose date equals ADD_DATE; blanks are preserved as missing rather than zero and the population requires at least one unit.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Count of power units reported on the initial MCS-150.",
+        "name": "power_units"
+      },
+      {
+        "availability": "Self-reported count on the MCS-150 whose date equals ADD_DATE; blanks preserved as missing.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Count of trucks reported on the initial MCS-150.",
+        "name": "truck_units"
+      },
+      {
+        "availability": "Self-reported count on the MCS-150 whose date equals ADD_DATE; blanks preserved as missing.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Count of buses reported on the initial MCS-150.",
+        "name": "bus_units"
+      },
+      {
+        "availability": "Self-reported count on the MCS-150 whose date equals ADD_DATE; blanks preserved as missing.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Count of interstate plus intrastate drivers reported on the initial MCS-150.",
+        "name": "total_drivers"
+      },
+      {
+        "availability": "Self-reported count on the MCS-150 whose date equals ADD_DATE; blanks preserved as missing.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Count of drivers holding a commercial driver licence as reported on the initial MCS-150.",
+        "name": "total_cdl"
+      },
+      {
+        "availability": "Self-reported Y or N flag on the MCS-150 whose date equals ADD_DATE; blanks preserved as published.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Hazardous materials indicator (Y or N) reported on the initial MCS-150.",
+        "name": "hm_ind"
+      },
+      {
+        "availability": "Self-reported principal place of business state on the MCS-150 whose date equals ADD_DATE; blanks and territory codes kept as published.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Two-letter principal place of business state reported on the initial MCS-150.",
+        "name": "phy_state"
+      },
+      {
+        "availability": "Self-reported cargo flag on the MCS-150 whose date equals ADD_DATE; blanks preserved as published.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Flag marking general-freight cargo on the initial MCS-150.",
+        "name": "crgo_genfreight"
+      },
+      {
+        "availability": "Self-reported cargo flag on the MCS-150 whose date equals ADD_DATE; blanks preserved as published.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Flag marking passenger cargo on the initial MCS-150.",
+        "name": "crgo_passengers"
+      },
+      {
+        "availability": "Self-reported annual mileage on the MCS-150 whose date equals ADD_DATE; often blank and never replaced by zero.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Annual mileage reported on the initial MCS-150.",
+        "name": "mcs150_mileage"
+      },
+      {
+        "availability": "Deterministic calendar month of the shipped ADD_DATE; available at the decision instant by construction.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Calendar month of ADD_DATE written as YYYY-MM.",
+        "name": "add_month"
+      },
+      {
+        "availability": "Deterministic weekday index of the shipped ADD_DATE; available at the decision instant by construction.",
+        "evidence_url": "https://data.transportation.gov/api/views/az4n-8mr2/files/05274d1b-8109-4409-a4ef-237e12f870c9?download=true&filename=MCMIS%20Company%20Census%20Data%20Dictionary(Rev08)2026-01-23.pdf",
+        "meaning": "Day of week of ADD_DATE written as an integer with 0 for Monday through 6 for Sunday.",
+        "name": "add_dow"
+      }
+    ],
+    "outcome_horizon": "24 months (730 days) from ADD_DATE.",
+    "population": "One row per USDOT number in the FMCSA Company Census File whose ADD_DATE falls between 2020-01-01 and 2023-12-31 inclusive, whose MCS150_DATE first eight characters equal ADD_DATE, whose CARSHIP value contains the carrier letter C, whose reported POWER_UNITS are at least one, whose PHY_COUNTRY is US, whose PRIOR_REVOKE_FLAG is not Y, and which has no Crash File row with REPORT_DATE between ADD_DATE minus 730 days and ADD_DATE inclusive. The prior-crash rule reads crash history dated at or before the registration date only and never reads the scored 24-month window. Carriers whose ADD_DATE falls inside the 30-day embargo windows 2022-01-01 through 2022-01-30 and 2023-01-01 through 2023-01-30 remain part of the population definition but are not written to any split file. Duplicate DOT records are collapsed keeping the earliest ADD_DATE.",
+    "prediction_time": "The end of the census ADD_DATE (23:59 UTC), using the initial MCS-150 snapshot, that is the record whose MCS150_DATE equals ADD_DATE. The census file is a current-vintage single record per carrier updated daily, so MCS150_DATE equalling ADD_DATE is a proxy for registration-time values and does not prove that no later silent edit occurred.",
+    "question": "At the date a new USDOT census record is added, will that carrier have a federally recordable crash reported within the next 24 months?",
+    "simple_references": "Always-negative majority base rate; state by operation by fleet-size base rates fitted on training rows only; calendar-month and identity controls; nearest-neighbour on registration attributes. No persistence or rolling-history reference applies because each carrier appears exactly once in the current census snapshot.",
+    "split_policy": "Train 2020-01-01 to 2021-12-31; 30-day embargo 2022-01-01 to 2022-01-30; eval 2022-01-31 to 2022-12-31; 30-day embargo 2023-01-01 to 2023-01-30; holdout 2023-01-31 to 2023-12-31. Splits are by registration cohort; no DOT_NUMBER appears in more than one split. All 24-month outcome windows close by 2025-12-31, before the 2026-11-29 extract.",
+    "target": "1 if DOT_NUMBER appears in the Crash File with REPORT_DATE strictly after ADD_DATE and on or before ADD_DATE + 730 days and FEDERAL_RECORDABLE = 'Y'; otherwise 0.",
+    "usefulness": "The label is a future, independently reported police crash record rather than a census field. Features are registration-time fleet size, driver counts, cargo flags, operation type, principal state and calendar timing, so a broker, shipper, insurer or new-entrant safety programme can triage a carrier from information present when the USDOT number is added. One row per carrier avoids panel leakage and repeated-measure dependence."
+  },
+  "title": "Will a newly added U.S. motor carrier have a federally recordable crash within 24 months?",
+  "verdict": "ready"
+}

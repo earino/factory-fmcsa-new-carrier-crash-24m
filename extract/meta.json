@@ -1,0 +1,53 @@
+{
+  "name": "fmcsa-new-carrier-crash-24m",
+  "description": "At the date a new USDOT census record is added, will that carrier have a federally recordable crash reported within the next 24 months?",
+  "target": "crash_24m",
+  "positive_label": 1,
+  "id_columns": [
+    "dot_number"
+  ],
+  "columns": [
+    "dot_number",
+    "add_date",
+    "carrier_operation",
+    "carship",
+    "power_units",
+    "truck_units",
+    "bus_units",
+    "total_drivers",
+    "total_cdl",
+    "hm_ind",
+    "phy_state",
+    "crgo_genfreight",
+    "crgo_passengers",
+    "mcs150_mileage",
+    "add_month",
+    "add_dow",
+    "crash_24m"
+  ],
+  "rows": {
+    "train": 72017,
+    "eval": 38455,
+    "holdout": 35730
+  },
+  "positive_rate": {
+    "train": 0.020509046475137814,
+    "eval": 0.01822909894682096,
+    "holdout": 0.02051497341169885
+  },
+  "split": {
+    "eval": {
+      "end": "2023-01-01T00:00:00.000",
+      "start": "2022-01-31T00:00:00.000"
+    },
+    "holdout": {
+      "end": "2024-01-01T00:00:00.000",
+      "start": "2023-01-31T00:00:00.000"
+    },
+    "train": {
+      "end": "2022-01-01T00:00:00.000",
+      "start": null
+    }
+  },
+  "split_description": "Train 2020-01-01 to 2021-12-31; 30-day embargo 2022-01-01 to 2022-01-30; eval 2022-01-31 to 2022-12-31; 30-day embargo 2023-01-01 to 2023-01-30; holdout 2023-01-31 to 2023-12-31. Splits are by registration cohort; no DOT_NUMBER appears in more than one split. All 24-month outcome windows close by 2025-12-31, before the 2026-11-29 extract."
+}

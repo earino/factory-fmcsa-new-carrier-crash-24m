@@ -1,0 +1,359 @@
+{
+  "publisher-terms.snapshot": {
+    "url": "https://uscode.house.gov/us/usc/t17/s105/",
+    "bytes": 26959,
+    "sha256": "b857fdc0433d002b3e0732fe66cccdf244cf9f69bb88e6a3021709405f5a8b5d",
+    "retrieved_at_unix": 1796382385.233855,
+    "transport_attempts": 1
+  },
+  "publisher-documentation.snapshot": {
+    "url": "https://data.transportation.gov/Trucking-and-Motorcoaches/Company-Census-File/az4n-8mr2/about_data",
+    "bytes": 766298,
+    "sha256": "076c1e5de814f38c9ec3c16aab9677493c3220802cac828876b6d0d8fd0d45b4",
+    "retrieved_at_unix": 1796382386.6341767,
+    "transport_attempts": 1
+  },
+  "census-probe.csv": {
+    "url": "https://data.transportation.gov/resource/az4n-8mr2.csv?%24limit=2",
+    "bytes": 3501,
+    "sha256": "4efbd084ad6fec4d106c9b1cfa3f35a4c2632703a9e6cb9d7c369338359ba9b5",
+    "retrieved_at_unix": 1796382387.6583238,
+    "transport_attempts": 1
+  },
+  "census-compact-id-00000.csv": {
+    "url": "https://data.transportation.gov/resource/az4n-8mr2.csv?%24limit=50000&%24offset=0&%24select=dot_number%2Cadd_date%2Cmcs150_date%2Cstatus_code%2Ccarrier_operation%2Ccarship%2Cpower_units%2Ctruck_units%2Cbus_units%2Ctotal_drivers%2Ctotal_cdl%2Chm_ind%2Cphy_country%2Cphy_state%2Ccrgo_genfreight%2Ccrgo_passengers%2Cmcs150_mileage%2Cprior_revoke_flag&%24where=add_date+between+%2720200101%27+and+%2720240101%27&%24order=%3Aid",
+    "bytes": 4466861,
+    "sha256": "80cf5a473e1d7592c86df56d887b87f2cd227ab0148d5f20c8cc88dbc67f4019",
+    "retrieved_at_unix": 1796382396.3114023,
+    "transport_attempts": 1
+  },
+  "census-compact-id-00001.csv": {
+    "url": "https://data.transportation.gov/resource/az4n-8mr2.csv?%24limit=50000&%24offset=50000&%24select=dot_number%2Cadd_date%2Cmcs150_date%2Cstatus_code%2Ccarrier_operation%2Ccarship%2Cpower_units%2Ctruck_units%2Cbus_units%2Ctotal_drivers%2Ctotal_cdl%2Chm_ind%2Cphy_country%2Cphy_state%2Ccrgo_genfreight%2Ccrgo_passengers%2Cmcs150_mileage%2Cprior_revoke_flag&%24where=add_date+between+%2720200101%27+and+%2720240101%27&%24order=%3Aid",
+    "bytes": 4458615,
+    "sha256": "d07874ca9705e5fce562803d55203014da3c07025f2f4baad64a27e157cefa33",
+    "retrieved_at_unix": 1796382399.376403,
+    "transport_attempts": 1
+  },
+  "census-compact-id-00002.csv": {
+    "url": "https://data.transportation.gov/resource/az4n-8mr2.csv?%24limit=50000&%24offset=100000&%24select=dot_number%2Cadd_date%2Cmcs150_date%2Cstatus_code%2Ccarrier_operation%2Ccarship%2Cpower_units%2Ctruck_units%2Cbus_units%2Ctotal_drivers%2Ctotal_cdl%2Chm_ind%2Cphy_country%2Cphy_state%2Ccrgo_genfreight%2Ccrgo_passengers%2Cmcs150_mileage%2Cprior_revoke_flag&%24where=add_date+between+%2720200101%27+and+%2720240101%27&%24order=%3Aid",
+    "bytes": 4445779,
+    "sha256": "96b796ce89c9239396e5e818b7a610a1de1b2cb4702bf7ed7a5e23e5788c528e",
+    "retrieved_at_unix": 1796382403.9107244,
+    "transport_attempts": 1
+  },
+  "census-compact-id-00003.csv": {
+    "url": "https://data.transportation.gov/resource/az4n-8mr2.csv?%24limit=50000&%24offset=150000&%24select=dot_number%2Cadd_date%2Cmcs150_date%2Cstatus_code%2Ccarrier_operation%2Ccarship%2Cpower_units%2Ctruck_units%2Cbus_units%2Ctotal_drivers%2Ctotal_cdl%2Chm_ind%2Cphy_country%2Cphy_state%2Ccrgo_genfreight%2Ccrgo_passengers%2Cmcs150_mileage%2Cprior_revoke_flag&%24where=add_date+between+%2720200101%27+and+%2720240101%27&%24order=%3Aid",
+    "bytes": 4439577,
+    "sha256": "2a221538c5f0ad629bad443f73a7a72ff22a7487a4385efbd2bef46e1cffde92",
+    "retrieved_at_unix": 1796382408.837703,
+    "transport_attempts": 1
+  },
+  "census-compact-id-00004.csv": {
+    "url": "https://data.transportation.gov/resource/az4n-8mr2.csv?%24limit=50000&%24offset=200000&%24select=dot_number%2Cadd_date%2Cmcs150_date%2Cstatus_code%2Ccarrier_operation%2Ccarship%2Cpower_units%2Ctruck_units%2Cbus_units%2Ctotal_drivers%2Ctotal_cdl%2Chm_ind%2Cphy_country%2Cphy_state%2Ccrgo_genfreight%2Ccrgo_passengers%2Cmcs150_mileage%2Cprior_revoke_flag&%24where=add_date+between+%2720200101%27+and+%2720240101%27&%24order=%3Aid",
+    "bytes": 4460884,
+    "sha256": "6edf66bb75d3582acefb5a354d1fd94f654faf0e2a427d87a44354860d58bfc3",
+    "retrieved_at_unix": 1796382414.0553787,
+    "transport_attempts": 1
+  },
+  "census-compact-id-00005.csv": {
+    "url": "https://data.transportation.gov/resource/az4n-8mr2.csv?%24limit=50000&%24offset=250000&%24select=dot_number%2Cadd_date%2Cmcs150_date%2Cstatus_code%2Ccarrier_operation%2Ccarship%2Cpower_units%2Ctruck_units%2Cbus_units%2Ctotal_drivers%2Ctotal_cdl%2Chm_ind%2Cphy_country%2Cphy_state%2Ccrgo_genfreight%2Ccrgo_passengers%2Cmcs150_mileage%2Cprior_revoke_flag&%24where=add_date+between+%2720200101%27+and+%2720240101%27&%24order=%3Aid",
+    "bytes": 4469466,
+    "sha256": "b37376f31e0bb20498e9d214a0442a9bd4d157e725cf4f45db69ac310b5d749d",
+    "retrieved_at_unix": 1796382417.502297,
+    "transport_attempts": 1
+  },
+  "census-compact-id-00006.csv": {
+    "url": "https://data.transportation.gov/resource/az4n-8mr2.csv?%24limit=50000&%24offset=300000&%24select=dot_number%2Cadd_date%2Cmcs150_date%2Cstatus_code%2Ccarrier_operation%2Ccarship%2Cpower_units%2Ctruck_units%2Cbus_units%2Ctotal_drivers%2Ctotal_cdl%2Chm_ind%2Cphy_country%2Cphy_state%2Ccrgo_genfreight%2Ccrgo_passengers%2Cmcs150_mileage%2Cprior_revoke_flag&%24where=add_date+between+%2720200101%27+and+%2720240101%27&%24order=%3Aid",
+    "bytes": 4466600,
+    "sha256": "312268ac5c76d2d5d1724afb4ce14cf9643a13b1798c69aad3359d38c6233df4",
+    "retrieved_at_unix": 1796382423.6956577,
+    "transport_attempts": 1
+  },
+  "census-compact-id-00007.csv": {
+    "url": "https://data.transportation.gov/resource/az4n-8mr2.csv?%24limit=50000&%24offset=350000&%24select=dot_number%2Cadd_date%2Cmcs150_date%2Cstatus_code%2Ccarrier_operation%2Ccarship%2Cpower_units%2Ctruck_units%2Cbus_units%2Ctotal_drivers%2Ctotal_cdl%2Chm_ind%2Cphy_country%2Cphy_state%2Ccrgo_genfreight%2Ccrgo_passengers%2Cmcs150_mileage%2Cprior_revoke_flag&%24where=add_date+between+%2720200101%27+and+%2720240101%27&%24order=%3Aid",
+    "bytes": 4470685,
+    "sha256": "62cf5fa1e0ab0befd0d6a83395e4e375e3586a0e70f353214e2ad2f52f8fb098",
+    "retrieved_at_unix": 1796382429.9596374,
+    "transport_attempts": 1
+  },
+  "census-compact-id-00008.csv": {
+    "url": "https://data.transportation.gov/resource/az4n-8mr2.csv?%24limit=50000&%24offset=400000&%24select=dot_number%2Cadd_date%2Cmcs150_date%2Cstatus_code%2Ccarrier_operation%2Ccarship%2Cpower_units%2Ctruck_units%2Cbus_units%2Ctotal_drivers%2Ctotal_cdl%2Chm_ind%2Cphy_country%2Cphy_state%2Ccrgo_genfreight%2Ccrgo_passengers%2Cmcs150_mileage%2Cprior_revoke_flag&%24where=add_date+between+%2720200101%27+and+%2720240101%27&%24order=%3Aid",
+    "bytes": 4461527,
+    "sha256": "9385d5934b757f80329c378fc21f8c4150a52f6c8767eccf7ef46ed824fe4f7a",
+    "retrieved_at_unix": 1796382449.4761922,
+    "transport_attempts": 1
+  },
+  "census-compact-id-00009.csv": {
+    "url": "https://data.transportation.gov/resource/az4n-8mr2.csv?%24limit=50000&%24offset=450000&%24select=dot_number%2Cadd_date%2Cmcs150_date%2Cstatus_code%2Ccarrier_operation%2Ccarship%2Cpower_units%2Ctruck_units%2Cbus_units%2Ctotal_drivers%2Ctotal_cdl%2Chm_ind%2Cphy_country%2Cphy_state%2Ccrgo_genfreight%2Ccrgo_passengers%2Cmcs150_mileage%2Cprior_revoke_flag&%24where=add_date+between+%2720200101%27+and+%2720240101%27&%24order=%3Aid",
+    "bytes": 4460564,
+    "sha256": "d0fbd11900ec51563c5093f7f74a7360ef231d07e14071aa2a55b6a2b865e310",
+    "retrieved_at_unix": 1796382454.668628,
+    "transport_attempts": 1
+  },
+  "census-compact-id-00010.csv": {
+    "url": "https://data.transportation.gov/resource/az4n-8mr2.csv?%24limit=50000&%24offset=500000&%24select=dot_number%2Cadd_date%2Cmcs150_date%2Cstatus_code%2Ccarrier_operation%2Ccarship%2Cpower_units%2Ctruck_units%2Cbus_units%2Ctotal_drivers%2Ctotal_cdl%2Chm_ind%2Cphy_country%2Cphy_state%2Ccrgo_genfreight%2Ccrgo_passengers%2Cmcs150_mileage%2Cprior_revoke_flag&%24where=add_date+between+%2720200101%27+and+%2720240101%27&%24order=%3Aid",
+    "bytes": 4446438,
+    "sha256": "ae450005b92625c266762d260337996819b2d4dbfea21c1cc9a6c11754812652",
+    "retrieved_at_unix": 1796382458.6889796,
+    "transport_attempts": 1
+  },
+  "census-compact-id-00011.csv": {
+    "url": "https://data.transportation.gov/resource/az4n-8mr2.csv?%24limit=50000&%24offset=550000&%24select=dot_number%2Cadd_date%2Cmcs150_date%2Cstatus_code%2Ccarrier_operation%2Ccarship%2Cpower_units%2Ctruck_units%2Cbus_units%2Ctotal_drivers%2Ctotal_cdl%2Chm_ind%2Cphy_country%2Cphy_state%2Ccrgo_genfreight%2Ccrgo_passengers%2Cmcs150_mileage%2Cprior_revoke_flag&%24where=add_date+between+%2720200101%27+and+%2720240101%27&%24order=%3Aid",
+    "bytes": 4444653,
+    "sha256": "1e93d8a58a7e4814064f6a6cfec6860ff698e6b55a79ec25331cd4aa88ce31ca",
+    "retrieved_at_unix": 1796382462.6370087,
+    "transport_attempts": 1
+  },
+  "census-compact-id-00012.csv": {
+    "url": "https://data.transportation.gov/resource/az4n-8mr2.csv?%24limit=50000&%24offset=600000&%24select=dot_number%2Cadd_date%2Cmcs150_date%2Cstatus_code%2Ccarrier_operation%2Ccarship%2Cpower_units%2Ctruck_units%2Cbus_units%2Ctotal_drivers%2Ctotal_cdl%2Chm_ind%2Cphy_country%2Cphy_state%2Ccrgo_genfreight%2Ccrgo_passengers%2Cmcs150_mileage%2Cprior_revoke_flag&%24where=add_date+between+%2720200101%27+and+%2720240101%27&%24order=%3Aid",
+    "bytes": 4456652,
+    "sha256": "19a0c6d72a2bad1077d4786cc602c29e7ee5997f02d348e60d1c1142437354ce",
+    "retrieved_at_unix": 1796382478.164612,
+    "transport_attempts": 1
+  },
+  "census-compact-id-00013.csv": {
+    "url": "https://data.transportation.gov/resource/az4n-8mr2.csv?%24limit=50000&%24offset=650000&%24select=dot_number%2Cadd_date%2Cmcs150_date%2Cstatus_code%2Ccarrier_operation%2Ccarship%2Cpower_units%2Ctruck_units%2Cbus_units%2Ctotal_drivers%2Ctotal_cdl%2Chm_ind%2Cphy_country%2Cphy_state%2Ccrgo_genfreight%2Ccrgo_passengers%2Cmcs150_mileage%2Cprior_revoke_flag&%24where=add_date+between+%2720200101%27+and+%2720240101%27&%24order=%3Aid",
+    "bytes": 4451823,
+    "sha256": "973e29d28a0c91b0a5cd4184bbfecdef77e5cf5ed11c24f75bd779033426f616",
+    "retrieved_at_unix": 1796382482.3032546,
+    "transport_attempts": 1
+  },
+  "census-compact-id-00014.csv": {
+    "url": "https://data.transportation.gov/resource/az4n-8mr2.csv?%24limit=50000&%24offset=700000&%24select=dot_number%2Cadd_date%2Cmcs150_date%2Cstatus_code%2Ccarrier_operation%2Ccarship%2Cpower_units%2Ctruck_units%2Cbus_units%2Ctotal_drivers%2Ctotal_cdl%2Chm_ind%2Cphy_country%2Cphy_state%2Ccrgo_genfreight%2Ccrgo_passengers%2Cmcs150_mileage%2Cprior_revoke_flag&%24where=add_date+between+%2720200101%27+and+%2720240101%27&%24order=%3Aid",
+    "bytes": 4435897,
+    "sha256": "78b4bdc276b4f9ad441e373df6e5d4bac5b163cb1363597e319ab864384f0fa6",
+    "retrieved_at_unix": 1796382502.752094,
+    "transport_attempts": 1
+  },
+  "census-compact-id-00015.csv": {
+    "url": "https://data.transportation.gov/resource/az4n-8mr2.csv?%24limit=50000&%24offset=750000&%24select=dot_number%2Cadd_date%2Cmcs150_date%2Cstatus_code%2Ccarrier_operation%2Ccarship%2Cpower_units%2Ctruck_units%2Cbus_units%2Ctotal_drivers%2Ctotal_cdl%2Chm_ind%2Cphy_country%2Cphy_state%2Ccrgo_genfreight%2Ccrgo_passengers%2Cmcs150_mileage%2Cprior_revoke_flag&%24where=add_date+between+%2720200101%27+and+%2720240101%27&%24order=%3Aid",
+    "bytes": 4213744,
+    "sha256": "d5c76b9914663f26820f6166a59133cfa837692b715f154094cbb29b7b0db6bc",
+    "retrieved_at_unix": 1796382507.5627081,
+    "transport_attempts": 1
+  },
+  "crash-probe.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=2",
+    "bytes": 1731,
+    "sha256": "f3671c2585ba4bec60a22501113b9b35e74ff150e3e9b3493563d599b64a8d5c",
+    "retrieved_at_unix": 1796382509.034336,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00000.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=0&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1131915,
+    "sha256": "7ed8a5070c618f7e931607df256bfc89ba95bff08e4ca6eb46c501c8e187f1c1",
+    "retrieved_at_unix": 1796382515.3071065,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00001.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=50000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1132341,
+    "sha256": "9728dd256619777deed2ccbf2bf733921f2b8987f2495a9e15d2b8f684c0884a",
+    "retrieved_at_unix": 1796382517.1653233,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00002.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=100000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1132657,
+    "sha256": "95a02a1b332dfc18dd650c1c907ae7f9b4a84249bb8b0e6ade9c68ba50ab6f95",
+    "retrieved_at_unix": 1796382522.1799924,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00003.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=150000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1132684,
+    "sha256": "9503200606348de12e44ed921a498f215aff4d47a3d4b4f832ae0cc4ccd55862",
+    "retrieved_at_unix": 1796382525.4915493,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00004.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=200000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1132362,
+    "sha256": "d3bed3555683efce550782f28899036bea4addfc6539d2818750666b9fe51078",
+    "retrieved_at_unix": 1796382528.0325174,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00005.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=250000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1132175,
+    "sha256": "42d8c30ec6588eb425ffcadb50e187f642d9f69435bcfd220359000d80a33aac",
+    "retrieved_at_unix": 1796382533.038902,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00006.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=300000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1132679,
+    "sha256": "dd4a3826a5fdeb38af9109ed9b846d186f4836085391e579cb39d7d42f24675f",
+    "retrieved_at_unix": 1796382535.5603855,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00007.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=350000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1132585,
+    "sha256": "14074fa4a5d079a347c645c748b8a023ef4fcba3f9116099eeb2c8941b312a1b",
+    "retrieved_at_unix": 1796382538.2887592,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00008.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=400000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1132542,
+    "sha256": "c84ff10e347309bc502f1ed5aafd8016a8554819685e143ba88ccff7fbf8fc02",
+    "retrieved_at_unix": 1796382543.3518467,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00009.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=450000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1132443,
+    "sha256": "e72f1052ea3025ef0f0fcf420fbc556a00befa11c2a9efc5200781848fb8ed6f",
+    "retrieved_at_unix": 1796382546.142185,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00010.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=500000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1135009,
+    "sha256": "e5d758936b402c8785b9c9382a5a58499c0261ce19557059c6bdd27879cefc73",
+    "retrieved_at_unix": 1796382549.2348614,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00011.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=550000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1131253,
+    "sha256": "600128d79aeecf14a4523375e8f7c48c2d705c7fece6877cd675949be45f9c47",
+    "retrieved_at_unix": 1796382552.733848,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00012.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=600000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1131997,
+    "sha256": "c4d4d417e0ee14c7832246c5099ee78026101687e23f58c4d176a79e16884fc6",
+    "retrieved_at_unix": 1796382555.854791,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00013.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=650000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1132730,
+    "sha256": "be6ef40900bfe0b54e1c555217a3770d2c400bc55f35b924c3988ec0e63f7089",
+    "retrieved_at_unix": 1796382562.0833595,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00014.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=700000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1133510,
+    "sha256": "1426f911e55c8c0fd05921d65513132ff53bc39457872811ee5430b86fe00891",
+    "retrieved_at_unix": 1796382566.2886631,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00015.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=750000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1134889,
+    "sha256": "5645d31eed605edaf6934689ce77025ea833a93f3745590833a03926efa05d8c",
+    "retrieved_at_unix": 1796382574.3801773,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00016.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=800000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1132166,
+    "sha256": "7ea626fb4ce64db486ffa7e43086de0c7f541951303e919690941cf1e619ae47",
+    "retrieved_at_unix": 1796382578.1889086,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00017.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=850000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1132634,
+    "sha256": "77c9a50069970e1eadf9a496093ab63aad635f76fc856f2dc6b49e1cb76bb6f2",
+    "retrieved_at_unix": 1796382582.4465394,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00018.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=900000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1132123,
+    "sha256": "7320ba90e12d7c44b1acd0594c73428bda62a06b7af8603ade3e0da53dff0975",
+    "retrieved_at_unix": 1796382591.191533,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00019.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=950000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1132991,
+    "sha256": "e1d5398f98074b2c306e14fe656d64cb91c47e60b75b06e377f35226c198533b",
+    "retrieved_at_unix": 1796382597.3630471,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00020.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=1000000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1134042,
+    "sha256": "1fc774e91239067ed1e002d45746087af1fdcdaebc7a7015293d4b9ad067a053",
+    "retrieved_at_unix": 1796382601.3499274,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00021.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=1050000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1131257,
+    "sha256": "1cc1b2dd78d2d984842434c3d36d0bdcf4028e16c3718ba7f899b84db76b2c3b",
+    "retrieved_at_unix": 1796382606.511276,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00022.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=1100000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1132320,
+    "sha256": "13871a907c9d67d7d82796f3afb587375ac29ac4c61a69cc116290a6519f77df",
+    "retrieved_at_unix": 1796382610.9350464,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00023.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=1150000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1133110,
+    "sha256": "4c7052fe0334c6c7b1a460faae892f9831cac911c224f19b402f5310e6fe1991",
+    "retrieved_at_unix": 1796382615.0091312,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00024.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=1200000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1132768,
+    "sha256": "0913e0fec81d3b687ea848058c0b0705928a29073383ab7caf519bc74bc82790",
+    "retrieved_at_unix": 1796382621.3643026,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00025.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=1250000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1132772,
+    "sha256": "a4231f3dc20c542683e57b40e99060819cc94882f2f571d16696277bd911fb1d",
+    "retrieved_at_unix": 1796382626.3057444,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00026.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=1300000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1131187,
+    "sha256": "4ec8cbd4a1014c39a19e14e324539146153b68055f62bedaa3a6a8840401d843",
+    "retrieved_at_unix": 1796382631.8261747,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00027.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=1350000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1132897,
+    "sha256": "d5ecd238d547742f29e1cfab804933eded549990d12d971b17099bb7fa546567",
+    "retrieved_at_unix": 1796382639.2304795,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00028.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=1400000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1132732,
+    "sha256": "a1114ab9e9da54f7c6bccca12794160bc7a58ede056873553165cbe18c28009e",
+    "retrieved_at_unix": 1796382649.671876,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00029.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=1450000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 1132476,
+    "sha256": "3e7d4a426883d6a22a4d0272e5b83a963f85b3b29c36bb32e9f816996c752ff8",
+    "retrieved_at_unix": 1796382654.859616,
+    "transport_attempts": 1
+  },
+  "crash-compact-id-00030.csv": {
+    "url": "https://data.transportation.gov/resource/aayw-vxb3.csv?%24limit=50000&%24offset=1500000&%24select=dot_number%2Creport_date%2Cfederal_recordable&%24where=report_date+between+%2720180101%27+and+%2720251231%27&%24order=%3Aid",
+    "bytes": 194030,
+    "sha256": "6e4e92bcad43f41c301c7db9fbfde37476c1ccae8bd3ccf08c2db3336666845b",
+    "retrieved_at_unix": 1796382659.5615556,
+    "transport_attempts": 1
+  }
+}

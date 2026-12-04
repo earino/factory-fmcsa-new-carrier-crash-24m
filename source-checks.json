@@ -1,0 +1,314 @@
+{
+  "checks": [
+    {
+      "check": "Company Census File exposes the columns the population and features use",
+      "field": "missing_census_fields",
+      "observed": "missing []; observed headers ['mcs150_date', 'add_date', 'status_code', 'dot_number', 'dun_bradstreet_no', 'phy_omc_region', 'safety_inv_terr', 'carrier_operation', 'business_org_id', 'mcs150_mileage', 'mcs150_mileage_year', 'mcs151_mileage', 'total_cars', 'mcs150_update_code_id', 'prior_revoke_flag', 'prior_revoke_dot_number', 'phone', 'fax', 'cell_phone', 'company_officer_1', 'company_officer_2', 'business_org_desc', 'truck_units', 'power_units', 'bus_units', 'fleetsize', 'review_id', 'recordable_crash_rate', 'mail_nationality_indicator', 'phy_nationality_indicator', 'phy_barrio', 'mail_barrio', 'carship', 'docket1prefix', 'docket1', 'docket2prefix', 'docket2', 'docket3prefix', 'docket3', 'pointnum', 'total_intrastate_drivers', 'mcsipstep', 'mcsipdate', 'hm_ind', 'interstate_beyond_100_miles', 'interstate_within_100_miles', 'intrastate_beyond_100_miles', 'intrastate_within_100_miles', ",
+      "expected": "every column named by the frozen population rule and the declared features is present",
+      "passed": true
+    },
+    {
+      "check": "Company Census File returned rows",
+      "field": "census_raw_row_count",
+      "observed": "797484",
+      "expected": "more than zero rows in the pruned ADD_DATE slice",
+      "passed": true
+    },
+    {
+      "check": "ADD_DATE values parse into calendar dates",
+      "field": "add_date_parseable_rows",
+      "observed": "797484 of 797484 downloaded rows parsed",
+      "expected": "at least 99 percent of downloaded rows carry a parseable ADD_DATE, since the request restricts ADD_DATE to the cohort window",
+      "passed": true
+    },
+    {
+      "check": "Initial MCS-150 date equals the census ADD_DATE",
+      "field": "mcs150_equals_add_date_rows",
+      "observed": "193980 of 797484",
+      "expected": "more than zero rows where the first calendar date of MCS150_DATE equals ADD_DATE",
+      "passed": true
+    },
+    {
+      "check": "ADD_DATE falls inside the 2020 to 2023 cohort window",
+      "field": "cohort_window_rows",
+      "observed": "193945 of 797484",
+      "expected": "more than zero rows added between 2020-01-01 and 2023-12-31",
+      "passed": true
+    },
+    {
+      "check": "Operation code contains the carrier letter",
+      "field": "carrier_code_rows",
+      "observed": "169522 of 797484",
+      "expected": "more than zero rows whose operation code contains the letter C",
+      "passed": true
+    },
+    {
+      "check": "Reported power units are at least one",
+      "field": "reported_power_unit_rows",
+      "observed": "154913 of 797484",
+      "expected": "more than zero rows reporting one or more power units",
+      "passed": true
+    },
+    {
+      "check": "Physical country is the United States",
+      "field": "united_states_rows",
+      "observed": "152966 of 797484; other country codes observed {'CA': 1417, 'MX': 530}",
+      "expected": "more than zero rows whose physical country code is US",
+      "passed": true
+    },
+    {
+      "check": "Prior revocation flag is counted and excluded",
+      "field": "prior_revocation_excluded_rows",
+      "observed": "0 rows dropped for the excluded code with 152966 rows retained",
+      "expected": "the excluded revocation code is counted and dropped, and the download is not aborted because it exists elsewhere",
+      "passed": true
+    },
+    {
+      "check": "Census extract completed its pagination",
+      "field": "census_pagination_complete",
+      "observed": "16 pages read, complete flag True",
+      "expected": "the last census page returned fewer rows than the page size before the page cap",
+      "passed": true
+    },
+    {
+      "check": "Constructed cohort carries one row per USDOT number",
+      "field": "distinct_dot_numbers",
+      "observed": "152966 rows and 152966 distinct USDOT numbers after collapsing 0 duplicate records",
+      "expected": "one row per USDOT number in the constructed cohort",
+      "passed": true
+    },
+    {
+      "check": "Crash File exposes the columns the label rule uses",
+      "field": "missing_crash_fields",
+      "observed": "missing []; observed headers ['change_date', 'crash_id', 'report_state', 'report_number', 'report_date', 'report_time', 'report_seq_no', 'dot_number', 'ci_status_code', 'final_status_date', 'location', 'city_code', 'city', 'state', 'county_code', 'truck_bus_ind', 'trafficway_id', 'access_control_id', 'road_surface_condition_id', 'cargo_body_type_id', 'gvw_rating_id', 'vehicle_identification_number', 'vehicle_license_number', 'vehicle_lic_state', 'vehicle_hazmat_placard', 'weather_condition_id', 'vehicle_configuration_id', 'light_condition_id', 'hazmat_released', 'agency', 'vehicles_in_accident', 'fatalities', 'injuries', 'tow_away', 'federal_recordable', 'state_recordable', 'snet_version_number', 'snet_sequence_id', 'transaction_code', 'transaction_date', 'upload_first_byte', 'upload_dot_number', 'upload_search_indicator', 'upload_date', 'add_date', 'crash_carrier_id', 'crash_carrier_nam",
+      "expected": "dot_number, report_date and federal_recordable are all present",
+      "passed": true
+    },
+    {
+      "check": "Crash extract covers every prior and outcome window",
+      "field": "report_date_coverage",
+      "observed": "earliest report date 2018-01-01 00:00:00 and latest report date 2025-12-31 00:00:00; clause used report_date between '20180101' and '20251231' with order :id saw 1508523 rows over 31 pages",
+      "expected": "earliest report date at or before 2018-01-01 and latest report date at or after 2025-12-30",
+      "passed": true
+    },
+    {
+      "check": "Crash extract completed its pagination",
+      "field": "crash_pagination_complete",
+      "observed": "31 pages read, complete flag True",
+      "expected": "the last crash page returned fewer rows than the page size before the page cap",
+      "passed": true
+    },
+    {
+      "check": "Crash File rows join to cohort USDOT numbers",
+      "field": "matched_crash_rows",
+      "observed": "4819 crash rows matched 4024 cohort carriers",
+      "expected": "more than zero crash rows matched to cohort carriers",
+      "passed": true
+    },
+    {
+      "check": "Positive labels fall strictly inside the 730 day outcome window",
+      "field": "label_lag_days",
+      "observed": "minimum lag 1 days and maximum lag 730 days over 3531 positive crash rows",
+      "expected": "minimum lag of at least 1 day and maximum lag of at most 730 days",
+      "passed": true
+    },
+    {
+      "check": "In-window crash rows carry a usable recordable flag",
+      "field": "federal_recordable_values",
+      "observed": "counts {'Y': 3531}",
+      "expected": "only Y, N or blank values among crash rows inside cohort outcome windows",
+      "passed": true
+    },
+    {
+      "check": "Prior crash history is read only at or before the decision date",
+      "field": "carriers_with_prior_crash",
+      "observed": "93 carriers excluded for a crash dated within 730 days at or before ADD_DATE",
+      "expected": "prior window rows are dated at or before ADD_DATE and never inside the scored outcome window",
+      "passed": true
+    },
+    {
+      "check": "Constructed cohort carries positive labels",
+      "field": "positive_carriers",
+      "observed": "3013",
+      "expected": "more than zero carriers with a recordable crash in the outcome window",
+      "passed": true
+    },
+    {
+      "check": "Embargo cohorts are excluded from the shipped splits",
+      "field": "embargo_rows_excluded",
+      "observed": "6671",
+      "expected": "every cohort row falls in one split or in a 30 day embargo window",
+      "passed": true
+    },
+    {
+      "check": "Split carries both target classes",
+      "field": "train_rows",
+      "observed": "72017 rows with 1477 positives",
+      "expected": "more than zero rows, at least one positive and at least one non-positive",
+      "passed": true
+    },
+    {
+      "check": "Split carries both target classes",
+      "field": "eval_rows",
+      "observed": "38455 rows with 701 positives",
+      "expected": "more than zero rows, at least one positive and at least one non-positive",
+      "passed": true
+    },
+    {
+      "check": "Split carries both target classes",
+      "field": "holdout_rows",
+      "observed": "35730 rows with 733 positives",
+      "expected": "more than zero rows, at least one positive and at least one non-positive",
+      "passed": true
+    },
+    {
+      "check": "Splits share no USDOT number",
+      "field": "split_id_overlap",
+      "observed": "overlaps []",
+      "expected": "no USDOT number appears in more than one split",
+      "passed": true
+    },
+    {
+      "check": "Every split exposes the identical declared column list",
+      "field": "shipped_columns",
+      "observed": "column lists [['dot_number', 'add_date', 'carrier_operation', 'carship', 'power_units', 'truck_units', 'bus_units', 'total_drivers', 'total_cdl', 'hm_ind', 'phy_state', 'crgo_genfreight', 'crgo_passengers', 'mcs150_mileage', 'add_month', 'add_dow', 'crash_24m'], ['dot_number', 'add_date', 'carrier_operation', 'carship', 'power_units', 'truck_units', 'bus_units', 'total_drivers', 'total_cdl', 'hm_ind', 'phy_state', 'crgo_genfreight', 'crgo_passengers', 'mcs150_mileage', 'add_month', 'add_dow', 'crash_24m'], ['dot_number', 'add_date', 'carrier_operation', 'carship', 'power_units', 'truck_units', 'bus_units', 'total_drivers', 'total_cdl', 'hm_ind', 'phy_state', 'crgo_genfreight', 'crgo_passengers', 'mcs150_mileage', 'add_month', 'add_dow', 'crash_24m']]",
+      "expected": "identical columns across splits, ordered as identifier, time, features, target",
+      "passed": true
+    },
+    {
+      "check": "Target column is binary",
+      "field": "target_values",
+      "observed": "values [0, 1]",
+      "expected": "only 0 and 1 in the target column",
+      "passed": true
+    },
+    {
+      "check": "Shipped rows are ordered by time then identifier",
+      "field": "split_row_order",
+      "observed": "monotonic time column per split",
+      "expected": "ADD_DATE is non-decreasing inside every split after the deterministic sort",
+      "passed": true
+    },
+    {
+      "check": "Declared feature column carries values",
+      "field": "carrier_operation",
+      "observed": "146202 non-missing text values across 146202 shipped rows",
+      "expected": "at least one non-missing value for the shipped feature and no unparseable count value",
+      "passed": true
+    },
+    {
+      "check": "Declared feature column carries values",
+      "field": "carship",
+      "observed": "146202 non-missing text values across 146202 shipped rows",
+      "expected": "at least one non-missing value for the shipped feature and no unparseable count value",
+      "passed": true
+    },
+    {
+      "check": "Declared feature column carries values",
+      "field": "power_units",
+      "observed": "146202 non-missing values across 146202 shipped rows with 0 unparseable count values in the constructed cohort",
+      "expected": "at least one non-missing value for the shipped feature and no unparseable count value",
+      "passed": true
+    },
+    {
+      "check": "Declared feature column carries values",
+      "field": "truck_units",
+      "observed": "146202 non-missing values across 146202 shipped rows with 0 unparseable count values in the constructed cohort",
+      "expected": "at least one non-missing value for the shipped feature and no unparseable count value",
+      "passed": true
+    },
+    {
+      "check": "Declared feature column carries values",
+      "field": "bus_units",
+      "observed": "146088 non-missing values across 146202 shipped rows with 0 unparseable count values in the constructed cohort",
+      "expected": "at least one non-missing value for the shipped feature and no unparseable count value",
+      "passed": true
+    },
+    {
+      "check": "Declared feature column carries values",
+      "field": "total_drivers",
+      "observed": "146188 non-missing values across 146202 shipped rows with 0 unparseable count values in the constructed cohort",
+      "expected": "at least one non-missing value for the shipped feature and no unparseable count value",
+      "passed": true
+    },
+    {
+      "check": "Declared feature column carries values",
+      "field": "total_cdl",
+      "observed": "146179 non-missing values across 146202 shipped rows with 0 unparseable count values in the constructed cohort",
+      "expected": "at least one non-missing value for the shipped feature and no unparseable count value",
+      "passed": true
+    },
+    {
+      "check": "Declared feature column carries values",
+      "field": "hm_ind",
+      "observed": "146202 non-missing text values across 146202 shipped rows",
+      "expected": "at least one non-missing value for the shipped feature and no unparseable count value",
+      "passed": true
+    },
+    {
+      "check": "Declared feature column carries values",
+      "field": "phy_state",
+      "observed": "146202 non-missing text values across 146202 shipped rows",
+      "expected": "at least one non-missing value for the shipped feature and no unparseable count value",
+      "passed": true
+    },
+    {
+      "check": "Declared feature column carries values",
+      "field": "crgo_genfreight",
+      "observed": "118756 non-missing text values across 146202 shipped rows",
+      "expected": "at least one non-missing value for the shipped feature and no unparseable count value",
+      "passed": true
+    },
+    {
+      "check": "Declared feature column carries values",
+      "field": "crgo_passengers",
+      "observed": "4132 non-missing text values across 146202 shipped rows",
+      "expected": "at least one non-missing value for the shipped feature and no unparseable count value",
+      "passed": true
+    },
+    {
+      "check": "Declared feature column carries values",
+      "field": "mcs150_mileage",
+      "observed": "146189 non-missing values across 146202 shipped rows with 0 unparseable count values in the constructed cohort",
+      "expected": "at least one non-missing value for the shipped feature and no unparseable count value",
+      "passed": true
+    },
+    {
+      "check": "Declared feature column carries values",
+      "field": "add_month",
+      "observed": "146202 non-missing text values across 146202 shipped rows",
+      "expected": "at least one non-missing value for the shipped feature and no unparseable count value",
+      "passed": true
+    },
+    {
+      "check": "Declared feature column carries values",
+      "field": "add_dow",
+      "observed": "146202 non-missing text values across 146202 shipped rows",
+      "expected": "at least one non-missing value for the shipped feature and no unparseable count value",
+      "passed": true
+    },
+    {
+      "check": "Shipped columns exclude crash fields and current status",
+      "field": "shipped_column_families",
+      "observed": "['dot_number', 'add_date', 'carrier_operation', 'carship', 'power_units', 'truck_units', 'bus_units', 'total_drivers', 'total_cdl', 'hm_ind', 'phy_state', 'crgo_genfreight', 'crgo_passengers', 'mcs150_mileage', 'add_month', 'add_dow', 'crash_24m']",
+      "expected": "no Crash File field and no current vintage status field among shipped columns",
+      "passed": true
+    },
+    {
+      "check": "Outcome horizon in days equals the declared 24 months",
+      "field": "label_window_days",
+      "observed": "730 days; last cohort day plus horizon is 2025-12-30",
+      "expected": "730 days, closing on or before 2025-12-31 for every cohort day",
+      "passed": true,
+      "kind": "unit"
+    },
+    {
+      "check": "Power units are a whole vehicle count on the shipped rows",
+      "field": "power_units_frame",
+      "observed": "minimum 1 and maximum 1619592 over 146202 non-missing values",
+      "expected": "whole numbers of vehicles with a minimum of at least one after the population filter",
+      "passed": true,
+      "kind": "unit"
+    }
+  ]
+}
