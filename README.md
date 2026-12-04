@@ -15,6 +15,14 @@ configs:
     path: extract/private/holdout.csv
 ---
 
+<!-- dataset-factory:links -->
+**Dataset Factory · v-1d5ca74e6ee24ae3**
+
+[Dataset website](https://earino.github.io/factory-fmcsa-new-carrier-crash-24m/versions/v-1d5ca74e6ee24ae3/) · [GitHub release](https://github.com/earino/factory-fmcsa-new-carrier-crash-24m/releases/tag/v-1d5ca74e6ee24ae3) · [Hugging Face](https://huggingface.co/datasets/earino/factory-fmcsa-new-carrier-crash-24m/tree/v-1d5ca74e6ee24ae3) · [Catalogue](https://earino.github.io/dataset-factory-site/)
+
+Artifact: 7aee73dce729e10995d789348bb124fe97dbf8a1d782f0142d4ae1b8125e5bb5
+<!-- /dataset-factory:links -->
+
 # Will a newly added U.S. motor carrier have a federally recordable crash within 24 months?
 
 At the date a new USDOT census record is added, will that carrier have a federally recordable crash reported within the next 24 months?
